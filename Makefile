@@ -33,6 +33,6 @@ $(BUILD)/html/$(BOOKNAME).html: $(CHAPTERS)
 
 $(BUILD)/pdf/$(BOOKNAME).pdf: $(TITLE) $(CHAPTERS)
 	mkdir -p $(BUILD)/pdf
-	pandoc $(TOC) --template=$(LATEX) --latex-engine=xelatex -V documentclass=$(LATEX_CLASS) -o $@ $^
+	pandoc $(TOC) --template=$(LATEX) --pdf-engine=xelatex -V documentclass=$(LATEX_CLASS) -o $@ $^
 
 .PHONY: all book clean epub html pdf

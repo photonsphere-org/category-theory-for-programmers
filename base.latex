@@ -44,7 +44,7 @@
   \PassOptionsToPackage{usenames,dvipsnames}{color}
   $endif$
   %
-  \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$babel-lang$,$endif$$if(papersize)$$papersize$paper,$else$a4paper,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{scrartcl}
+  \documentclass[$if(fontsize)$$fontsize$,$endif$$if(lang)$$babel-lang$,$endif$$if(papersize)$$papersize$paper,$else$a4paper,$endif$$for(classoption)$$classoption$$sep$,$endfor$]{scrbook}
   $if(beamerarticle)$
   \usepackage{beamerarticle} % needs to be loaded first
   $endif$
@@ -269,6 +269,8 @@
   $header-includes$
   $endfor$
 
+  \providecommand{\pandocbounded}[1]{[#1]}
+
   $if(title)$
   \title{$title$$if(thanks)$\thanks{$thanks$}$endif$}
   $endif$
@@ -379,19 +381,20 @@
   \newcommand{\imglabel}[1]{\textbf{\textit{(#1)}}}
 
   %
-  % Source Sans Pro as the de­fault font fam­ily
-  % Source Code Pro for monospace text
+  % Using STIX Two fonts for Unicode math symbol support
+  % Use unicode-math package which handles text and math fonts together
   %
-  % 'default' option sets the default 
-  % font family to Source Sans Pro, not \sfdefault.
-  %
-  \usepackage[default]{sourcesanspro}
-  \usepackage{sourcecodepro}
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Ligatures={TeX},Scale=MatchLowercase}
+  \setmainfont{STIX Two Text}
+  \setsansfont{STIX Two Text}
+  \setmonofont{STIX Two Text}
+  \setmathfont{STIX Two Math}[Scale=MatchLowercase]
 
   %
   % heading font
   %
-  \newcommand*{\heading}{\fontfamily{\sfdefault}\selectfont}
+  \newcommand*{\heading}{\rmfamily}
 
   %
   % heading color
@@ -399,7 +402,7 @@
   \usepackage{relsize}
   \usepackage{sectsty}
   \definecolor{almostblack}{RGB}{40,40,40}
-  \allsectionsfont{\sffamily\color{almostblack}}
+  \allsectionsfont{\rmfamily\color{almostblack}}
 
   %
   % variables for title and author
